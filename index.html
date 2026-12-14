@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Билеты коллоквиума по биохимии. Обмен углеводов, 27 вопросов и 49 схем с источниками.">
+  <title>Биохимия · Обмен углеводов</title>
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Биохимия · Обмен углеводов">
+  <meta property="og:description" content="Коллоквиум по биохимии. 9 билетов, 27 вопросов с ответами и 49 формул и схем.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>try { if (localStorage.getItem('bio:dark') === 'true') document.documentElement.dataset.dark = ''; } catch {}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#ticket-1" aria-label="Биохимия, первый билет">
+        <img src="assets/mark.svg" width="39" height="39" alt="">Биохимия
+      </a>
+      <button id="location" title="К началу билета" hidden></button>
+      <nav class="tabs" aria-label="Разделы">
+        <button data-section="ticket"><i data-i="book-open"></i>Билеты</button>
+        <button data-section="formulas"><i data-i="flask-conical"></i>Формулы</button>
+        <button data-section="saved"><i data-i="bookmark"></i>Избранное</button>
+      </nav>
+      <div class="tools">
+        <div class="timer">
+          <button id="clock" aria-expanded="false" aria-controls="timer-options" aria-label="Настроить таймер" title="Настроить таймер">
+            <i data-i="timer"></i><span>25:00</span>
+          </button>
+          <button id="play" aria-label="Запустить таймер" title="Запустить таймер"><i data-i="play"></i></button>
+          <section id="timer-options" hidden aria-label="Настройки таймера">
+            <strong>Время на билет</strong>
+            <div class="durations">
+              <button data-min="20">20 мин</button>
+              <button data-min="25">25 мин</button>
+              <button data-min="30">30 мин</button>
+            </div>
+            <button id="reset"><i data-i="rotate-ccw"></i>Сбросить таймер</button>
+          </section>
+        </div>
+        <button class="icon" id="theme" aria-label="Сменить тему"></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <aside id="rail">
+      <section id="tickets" class="panel">
+        <div class="rail-top">
+          <h2>Билеты <span class="count" id="total">9</span></h2>
+          <button class="icon" id="random" aria-label="Случайный билет" title="Случайный билет"><i data-i="shuffle"></i></button>
+          <button class="icon mobile" id="close-rail" aria-label="Закрыть список"><i data-i="x"></i></button>
+        </div>
+        <label class="field"><i data-i="search"></i><input id="query" type="search" placeholder="Поиск по билетам" aria-label="Поиск по номерам, вопросам и ответам" autocomplete="off"><kbd>/</kbd></label>
+        <nav id="list" aria-label="Список билетов"></nav>
+        <div class="progress">
+          <div><span>Изучено</span><strong id="counter"></strong></div>
+          <progress id="done" value="0" max="9" aria-label="Изученные билеты"></progress>
+        </div>
+      </section>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <dialog id="drawer" aria-label="Выбор билета"></dialog>
+  <dialog id="viewer" aria-labelledby="picture-title">
+    <div class="viewer-top">
+      <div>
+        <h2 id="picture-title"></h2>
+        <a id="origin" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <button class="icon" data-zoom title="Масштаб" aria-label="Увеличить"></button>
+      <button class="icon" id="exit" aria-label="Закрыть"><i data-i="x"></i></button>
+    </div>
+    <div id="canvas"><img alt="" id="picture"></div>
+    <div id="picture-controls">
+      <button class="icon" id="prev" aria-label="Предыдущая схема"><i data-i="chevron-left"></i></button>
+      <span id="position" aria-live="polite"></span>
+      <button class="icon" id="next" aria-label="Следующая схема"><i data-i="chevron-right"></i></button>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <button class="icon" id="up" aria-label="Наверх" title="Наверх" hidden><i data-i="arrow-up"></i></button>
+  <noscript>Для переключения билетов откройте файл в браузере с включённым JavaScript.</noscript>
+  <script src="icons.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
